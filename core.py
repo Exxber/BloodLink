@@ -61,6 +61,30 @@ def merge_sort(items, key=lambda x: x):
               (when the keys are equal, take from the LEFT half -> stable)
     Target: O(n log n).
     """
+    # if 0 or 1 return list
+    if len(items) <= 1:
+        return list(items)
+
+    #split the list
+    middle = len(items) // 2
+    left_sorted = merge_sort(items[:middle], key)
+    right_sorted = merge_sort(items[middle:], key)
+
+    #merge the lists
+    merged = []
+    left_index = 0
+    right_index = 0
+
+    while left_index < len(left_sorted) and right_index < len(right_sorted):
+        if key(left_sorted[left_index]) <= key(right_sorted[right_index]):
+            merged.append(left_sorted[left_index])
+            left_index +=  1
+        else:
+            merged.append(right_sorted[right_index])
+            right_index += 1
+    merged.extend(left_sorted[left_index:])
+    merged.extend(right_sorted[right_index:])
+    return merged
     raise NotImplementedError("Part 2: merge_sort")
 
 
@@ -73,6 +97,18 @@ def lower_bound(sorted_items, target, key=lambda x: x):
     Example: [1, 3, 3, 5, 9] with target 3 -> 1,  target 4 -> 3,  target 10 -> 5
     Target: O(log n).  Keep two pointers lo, hi and halve the range each step.
     """
+    lo = 0
+    hi = len(sorted_items) - 1
+    answer = len(sorted_items)
+
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        if key(sorted_items[mid]) < target:
+            lo = mid + 1
+        else:
+            answer = mid
+            hi = mid - 1
+    return answer
     raise NotImplementedError("Part 2: lower_bound")
 
 
