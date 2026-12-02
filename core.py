@@ -98,17 +98,54 @@ class MinHeap:
 
     def push(self, priority, item):
         """Add an item. Append at the end, then 'bubble up'. O(log n)."""
-        raise NotImplementedError("Part 3: MinHeap.push")
+        self._a.append((priority, self._count, item))
+        self._count += 1
+        i = len(self._a) - 1 
+
+        while i > 0:
+            parent = (i - 1) // 2
+            if (self._a[i][0],self._a[i][1]) < (self._a[parent][0], self._a[parent][1]):
+                self._a[i], self._a[parent] = self._a[parent], self._a[i]
+                i = parent
+            else:
+                break
+                raise NotImplementedError("Part 3: MinHeap.push")
 
     def peek(self):
         """Return (priority, item) with the smallest priority without removing it.
         Raise IndexError if the heap is empty. O(1)."""
+        #raise error if empty
+        if len(self._a) == 0:
+            raise IndexError("Heap is empty")
+        return (self._a[0][0], self._a[0][2])
         raise NotImplementedError("Part 3: MinHeap.peek")
 
     def pop(self):
         """Remove and return (priority, item) with the smallest priority.
         Move the last entry to the top, then 'bubble down'.
         Raise IndexError if the heap is empty. O(log n)."""
+        if len(self._a) == 0:
+            raise IndexError("Heap is empty")
+        priority, counter, item = self._a[0]
+        last = self._a.pop()
+        if len(self._a) > 0:
+            self._a[0] = last
+            i = 0
+            n = len(self._a)
+            while True:
+                smallest = i
+                left = 2 * i + 1
+                right = 2 * i + 2
+                if left < n and (self._a[left][0], self._a[left][1]) < (self._a[smallest][0], self._a[smallest][1]):
+                    smallest = left
+                if right < n and (self._a[right][0], self._a[right][1]) < (self._a[smallest][0], self._a[smallest][1]):
+                    smallest = right
+                if smallest == i:
+                    break
+                self._a[i], self._a[smallest] = self._a[smallest], self._a[i]
+                i = smallest
+        return (priority, item)
+
         raise NotImplementedError("Part 3: MinHeap.pop")
 
 
