@@ -45,6 +45,18 @@ def build_index(records, key):
     Example: records with ids A, B, A  ->  ({"A": ..., "B": ...}, ["A"])
     Target: expected O(n) time.
     """
+    index = {}
+    duplicates = []
+    listed = set() 
+    for record in records:
+        a = record[key]
+        if a not in index:
+            index[a] = record
+        elif a not in listed:
+            duplicates.append(a)
+            listed.add(a)
+    return (index, duplicates)
+        
     raise NotImplementedError("Part 1: build_index")
 
 
