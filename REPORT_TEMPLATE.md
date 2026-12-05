@@ -56,7 +56,7 @@ Run the doubling test for TWO functions. For each, paste the table (or a screens
     - Doubling n, seems to give us a close to a consistent ratio of 2.
     - Yes this matches our Big-O because the ratio shows that it is not quadratic and the graph shows that the line is near nlog or somewhat linear.
   - kmp search
-  ![kmp_search doubling test](images/kmp_search_doubling.png)
+  ![kmp_search doubling test](images/kmp_doubling.png)
     - The ratio for KMP search shows a ratio close to 2, which indicates that as n doubles it takes twice as long to go through the text. 
     - This is consistent with our Big-O because as the size of the text doubles, it nearly doubles the time that it takes.
 
