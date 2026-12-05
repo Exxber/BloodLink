@@ -35,12 +35,12 @@ Paste a screenshot of `python check_project.py` (the summary lines).
 Run the doubling test for TWO functions. For each, paste the table (or a screenshot) and answer:
 - What ratio do you see when n doubles?
 - Does it match your Big-O? If not, why might that be?
--  merger_sort
--    Doubling n, seems to give us a close to a consitant ration of 2.
--    Yes this matches our Big-0 because the ratio shows that it is not quadradic and the graph shows that the line is near nlog or somewhat linear.
--  kmp search
--    The ratio for KMP search slowly increases as n continues to double.
--    This is consistant with our Big-O because as the size of the text doubles, it nearly doubles the time that it takes.
+-   merger_sort
+-     Doubling n, seems to give us a close to a consitant ration of 2.
+-     Yes this matches our Big-0 because the ratio shows that it is not quadradic and the graph shows that the line is near nlog or somewhat linear.
+-   kmp search
+-     The ratio for KMP search slowly increases as n continues to double.
+-     This is consistant with our Big-O because as the size of the text doubles, it nearly doubles the time that it takes.
 
 ## 6. Greedy vs dynamic programming
 Using your app, describe one setting where greedy loses to DP. Give the numbers from both, and explain in your own words why greedy's choice was worse.
