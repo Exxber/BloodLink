@@ -52,9 +52,11 @@ Run the doubling test for TWO functions. For each, paste the table (or a screens
 - What ratio do you see when n doubles?
 - Does it match your Big-O? If not, why might that be?
   - merger_sort
+  ![merge_sort doubling test](images/merge_sort_doubling.png)
     - Doubling n, seems to give us a close to a consitant ration of 2.
     - Yes this matches our Big-0 because the ratio shows that it is not quadradic and the graph shows that the line is near nlog or somewhat linear.
   - kmp search
+  ![kmp_search doubling test](images/kmp_search_doubling.png)
     - The ratio for KMP search slowly increases as n continues to double.
     - This is consistant with our Big-O because as the size of the text doubles, it nearly doubles the time that it takes.
 
