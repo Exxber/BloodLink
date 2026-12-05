@@ -26,7 +26,7 @@ No banned built-in shortcuts were detected.
 ## 4. Big-O table
 | Part | Function | Time complexity | One sentence: why |
 |---|---|---|---|
-| 1 | build_index | O(n) expected | Each record is visited once and stored in a hash table. |
+| 1 | build_index | O(n) expected | Passes over n once and indexing is constant leaving us with O(n). n = blood units |
 | 2 | merge_sort | O(n log n) | The list is divided in half and merged at each recursion level. |
 | 2 | lower_bound | O(log n) | Binary search cuts the search space in half each iteration. |
 | 3 | MinHeap.push / pop | O(log n) | Elements move up or down the binary heap. |
@@ -51,6 +51,12 @@ Variables:
 Run the doubling test for TWO functions. For each, paste the table (or a screenshot) and answer:
 - What ratio do you see when n doubles?
 - Does it match your Big-O? If not, why might that be?
+  - merger_sort
+    - Doubling n, seems to give us a close to a consitant ration of 2.
+    - Yes this matches our Big-0 because the ratio shows that it is not quadradic and the graph shows that the line is near nlog or somewhat linear.
+  - kmp search
+    - The ratio for KMP search slowly increases as n continues to double.
+    - This is consistant with our Big-O because as the size of the text doubles, it nearly doubles the time that it takes.
 
 ## 6. Greedy vs dynamic programming
 Using your app, describe one setting where greedy loses to DP. Give the numbers from both, and explain in your own words why greedy's choice was worse.
@@ -67,8 +73,11 @@ Two limitations of your app or of the simulated data.
 
 ### Bryan Vargas - Student A
 
-[Describe the implementation and testing of Parts
-1, 2, 3, and 7 based on actual contributions.]
+I created the git repository and worked on the merge sort, 
+lowerbound and the MinHeap so that they could be used in 
+Dijkastra, greedy selection, and Kruskal. Then I worked on 
+build index and kmp search. Along the process I used the 
+provided self check file to test that my impementations passed. 
 
 ### Brian Diaz - Student B
 
